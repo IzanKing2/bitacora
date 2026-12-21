@@ -45,7 +45,7 @@ ESTATICOS = {
     '/icon-512.png': ('tareas-icono/icon-512.png', 'image/png'),
 }
 MANIFIESTO = {
-    'name': 'Mis tareas', 'short_name': 'Tareas', 'start_url': '/', 'display': 'standalone',
+    'name': 'Bitácora', 'short_name': 'Tareas', 'start_url': '/', 'display': 'standalone',
     'background_color': '#ffffff', 'theme_color': '#4338CA',
     'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
               {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}],
@@ -265,7 +265,7 @@ class H(BaseHTTPRequestHandler):
         d = self._cuerpo_json()
         if d is None: return
         if self.path == '/api/aviso-prueba':
-            ok = enviar('Aviso de prueba', 'Si ves este mensaje, los avisos de Mis tareas funcionan.')
+            ok = enviar('Aviso de prueba', 'Si ves este mensaje, los avisos de Bitácora funcionan.')
             return self._json(200 if ok else 500, {'enviado': ok})
         self.send_error(404)
 
@@ -277,7 +277,7 @@ if __name__ == '__main__':
         print(f'El puerto {PUERTO} ya está en uso: el servidor ya estará en marcha.'); sys.exit(0)
     preparar_datos()
     threading.Thread(target=bucle_avisos, daemon=True).start()
-    print(f'Mis tareas en http://localhost:{PUERTO}  (datos en {os.path.abspath(DATOS)})', flush=True)
+    print(f'Bitácora en http://localhost:{PUERTO}  (datos en {os.path.abspath(DATOS)})', flush=True)
     if not AVISOS_REALES:
         print('Avisos de escritorio desactivados (solo disponibles en WSL con Windows).', flush=True)
     if '--no-abrir' not in sys.argv and os.environ.get('TAREAS_NO_ABRIR') != '1':

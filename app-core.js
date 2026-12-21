@@ -1,4 +1,4 @@
-/* Mis tareas — núcleo: estado, API, rutas, temporizador de foco, captura rápida y eventos.
+/* Bitácora — núcleo: estado, API, rutas, temporizador de foco, captura rápida y eventos.
    Las vistas (vista-*.js) se registran en VISTAS y sus acciones en ACC / IN / CH / SUB / DROP. */
 const O = TareasOps, DD = DiarioOps, NN = NotasOps;
 const $ = id => document.getElementById(id);
@@ -209,7 +209,7 @@ function pintarLateral() {
   const ab = abiertas(), proys = [...new Set(ab.map(proyectoDe))];
   const proyHtml = proys.length ? '<div class="nav-sep">Proyectos</div>' + proys.map(p => '<button type="button" class="nav-item nav-proy" data-acc="ir-proy" data-p="' + esc(p) + '"' + (S.vista === 'tareas' && S.v.tareas.proy === p ? ' aria-current="page"' : '') + '><i style="background:' + colorProy(p) + '"></i><span class="t">' + esc(p) + '</span><span class="n">' + ab.filter(t => proyectoDe(t) === p).length + '</span></button>').join('') : '';
   const osc = document.documentElement.dataset.tema === 'oscuro';
-  $('lateral').innerHTML = '<div class="marca"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></i>Mis tareas</div>' +
+  $('lateral').innerHTML = '<div class="marca"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></i>Bitácora</div>' +
     '<button type="button" class="buscador-btn" data-acc="paleta">' + svg('M11 5a6 6 0 1 0 0 12a6 6 0 1 0 0-12M20 20l-4.5-4.5', 15) + '<span>Buscar o ir a…</span><kbd>Ctrl K</kbd></button>' + items + proyHtml +
     '<div class="nav-pie"><button type="button" class="nav-item" data-acc="ajustes">' + svg(ICONOS.ajustes, 16) + '<span class="t">Ajustes y avisos</span></button>' +
     '<button type="button" class="nav-item" data-acc="tema">' + svg(osc ? ICONOS.sol : ICONOS.luna, 16) + '<span class="t">' + (osc ? 'Tema claro' : 'Tema oscuro') + '</span></button>' +
@@ -223,7 +223,7 @@ function pintar() {
   const v = VISTAS[S.vista] || VISTAS.hoy;
   pintarLateral();
   $('vista-w').innerHTML = v.pintar();
-  document.title = v.titulo + ' · Mis tareas';
+  document.title = v.titulo + ' · Bitácora';
   marcarSel();
   if (foco && $(foco.id)) { const e = $(foco.id); if (e.type !== 'checkbox' && foco.v !== undefined && e.value !== foco.v) e.value = foco.v; e.focus(); try { e.setSelectionRange(foco.s, foco.e); } catch (x) { /* no aplica */ } }
 }

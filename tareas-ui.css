@@ -1,4 +1,4 @@
-/* Mis tareas — estilos (rediseño v2: sobrio, denso, un solo acento índigo). Tokens claros y oscuros tomados del diseño aprobado. */
+/* Bitácora — estilos (rediseño v2: sobrio, denso, un solo acento índigo). Tokens claros y oscuros tomados del diseño aprobado. */
 :root {
   --bg:#FFFFFF; --side:#F7F7F8; --card:#FFFFFF; --ink:#18181B; --ink2:#3F3F46; --muted:#52525B; --faint:#71717A;
   --line:#E4E4E7; --line2:#F0F0F2; --field:#FFFFFF; --fieldline:#D4D4D8; --hover:#F4F4F5; --shadow:0 10px 30px rgba(24,24,27,.18);

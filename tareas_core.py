@@ -293,10 +293,10 @@ def copiar_iconos():
 
 
 def registrar_origen():
-    """Da nombre e icono a los avisos («Mis tareas»). Idempotente y reversible borrando la clave."""
+    """Da nombre e icono a los avisos («Bitácora»). Idempotente y reversible borrando la clave."""
     return _ps(
         f"$k='HKCU:\\Software\\Classes\\AppUserModelId\\{AUMID}'; New-Item -Path $k -Force | Out-Null; "
-        f"Set-ItemProperty -Path $k -Name DisplayName -Value 'Mis tareas'; "
+        f"Set-ItemProperty -Path $k -Name DisplayName -Value 'Bitácora'; "
         f"Set-ItemProperty -Path $k -Name IconUri -Value '{WIN_DIR}\\icon-96.png'; "
         f"Set-ItemProperty -Path $k -Name ShowInSettings -Value 1 -Type DWord")
 
