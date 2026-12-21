@@ -64,7 +64,7 @@ cd bitacora
 
 | Sistema | Con datos de muestra (recomendado para probar) | Con tus datos |
 |---|---|---|
-| **Windows** | doble clic en `iniciar.bat`, o `iniciar.bat --demo` en la terminal | doble clic en `iniciar.bat` |
+| **Windows** | `iniciar.bat --demo` en una terminal (cmd o PowerShell) | doble clic en `iniciar.bat` |
 | **Linux · macOS · WSL** | `./iniciar.sh --demo` | `./iniciar.sh` |
 
 El navegador se abre solo en <http://localhost:8765>. Cierra la terminal para parar el servidor.
