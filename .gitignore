@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.bak*
+*.local-previo
+tareas-config.json
+tareas-estado.json
+tareas-server.log
+# tus datos reales (no subir)
+/datos/

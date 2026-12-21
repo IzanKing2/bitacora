@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis tareas</title>
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/app.css">
+  <script>document.documentElement.dataset.tema = new URLSearchParams(location.search).get('tema') || localStorage.getItem('tareas-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');</script>
+</head>
+<body>
+<div class="app">
+  <nav class="lateral" id="lateral" aria-label="Vistas y proyectos"></nav>
+  <main id="main">
+    <div id="error" class="error" role="alert" hidden style="margin:16px 32px 0"></div>
+    <div id="vista-w" aria-live="polite"></div>
+  </main>
+</div>
+
+<div id="velo" class="velo" hidden></div>
+<aside class="detalle" id="detalle" role="dialog" aria-modal="false" aria-labelledby="detTitulo" hidden></aside>
+<div id="avisos" role="status"></div>
+<div id="impresion"></div>
+<dialog id="ayuda" class="ayuda" aria-labelledby="ayudaTit"></dialog>
+<dialog id="ajustes" aria-labelledby="ajTit"></dialog>
+<dialog id="paleta" class="paleta" aria-label="Buscar o ir a"></dialog>
+<dialog id="captura-d" class="captura-d" aria-labelledby="capTit"></dialog>
+
+<script src="/ops.js"></script>
+<script src="/diario-ops.js"></script>
+<script src="/notas-ops.js"></script>
+<script src="/app-core.js"></script>
+<script src="/vista-hoy.js"></script>
+<script src="/vista-tareas.js"></script>
+<script src="/vista-kanban.js"></script>
+<script src="/vista-calendario.js"></script>
+<script src="/vista-semana.js"></script>
+<script src="/vista-diario.js"></script>
+<script src="/vista-notas.js"></script>
+<script src="/vista-stats.js"></script>
+<script src="/paleta.js"></script>
+<script>arrancar();</script>
+</body>
+</html>
