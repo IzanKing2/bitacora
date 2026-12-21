@@ -15,8 +15,8 @@ You only need **Python 3.9+**.
 2. Start it: double-click `iniciar.bat` (Windows) or run `./iniciar.sh` (Linux, macOS, WSL), or `python3 tareas-server.py`.
 3. Your browser opens at <http://localhost:8765>.
 
-On first run it creates a `datos/` folder with empty `tareas-pendientes.md`, `diario.md` and `notas.md`. Back up by copying that folder. To try it with sample data: `TAREAS_DIR=ejemplo python3 tareas-server.py`.
+On first run it creates a `datos/` folder with empty `tareas-pendientes.md`, `diario.md` and `notas.md`. Back up by copying that folder. **To just try it:** run `iniciar.bat --demo` (Windows) or `./iniciar.sh --demo` (Linux/macOS/WSL). It loads a throwaway copy of the sample data, so nothing is left behind.
 
-Options: `TAREAS_DIR` (data folder), `TAREAS_NO_ABRIR=1` / `--no-abrir` (don't open the browser), first argument = port. Desktop notifications only work on WSL (Windows); elsewhere they are disabled automatically and everything else works.
+Options: `--demo`, `TAREAS_DIR` (data folder), `TAREAS_NO_ABRIR=1` / `--no-abrir` (don't open the browser), first argument = port. Desktop notifications only work on WSL (Windows); elsewhere they are disabled automatically and everything else works.
 
 Data format: [docs/formato-de-datos.md](docs/formato-de-datos.md) (Spanish). License: MIT.

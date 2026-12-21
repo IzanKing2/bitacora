@@ -53,25 +53,25 @@ Tareas, diario y notas de reuniones en una sola página, sin cuentas, sin nube y
 
 </details>
 
-## 🚀 Empezar
+## 🚀 Probarla en 1 minuto
 
-Solo necesitas **Python 3.9 o superior**.
+Solo necesitas **[Python 3.9 o superior](https://www.python.org/downloads/)**. No hay que instalar nada más.
 
 ```bash
 git clone https://github.com/IzanKing2/bitacora.git
 cd bitacora
 ```
 
-- **Windows:** doble clic en `iniciar.bat`
-- **Linux, macOS o WSL:** `./iniciar.sh` (o `python3 tareas-server.py`)
+| Sistema | Con datos de muestra (recomendado para probar) | Con tus datos |
+|---|---|---|
+| **Windows** | doble clic en `iniciar.bat`, o `iniciar.bat --demo` en la terminal | doble clic en `iniciar.bat` |
+| **Linux · macOS · WSL** | `./iniciar.sh --demo` | `./iniciar.sh` |
 
-Se abre el navegador en <http://localhost:8765>. Cierra la terminal para parar el servidor.
+El navegador se abre solo en <http://localhost:8765>. Cierra la terminal para parar el servidor.
 
-La primera vez crea la carpeta `datos/` con tus ficheros vacíos (`tareas-pendientes.md`, `diario.md`, `notas.md`). Para hacer copia de seguridad, copia esa carpeta. Para probarla con datos de muestra:
+> 💡 **`--demo`** carga una copia temporal de `ejemplo/`: puedes tocar lo que quieras sin dejar rastro. Las fechas de la muestra son de diciembre de 2026, así que más adelante verás tareas vencidas.
 
-```bash
-TAREAS_DIR=ejemplo python3 tareas-server.py
-```
+Sin `--demo`, la primera vez se crea la carpeta `datos/` con tres ficheros vacíos (`tareas-pendientes.md`, `diario.md`, `notas.md`). Para hacer copia de seguridad, copia esa carpeta.
 
 ## ⚙️ Configuración
 
@@ -82,6 +82,7 @@ TAREAS_DIR=ejemplo python3 tareas-server.py
 | `TAREAS_NO_ABRIR=1` o `--no-abrir` | No abrir el navegador al arrancar |
 | `TAREAS_SIN_AVISOS=1` | No enviar avisos de escritorio |
 | `TAREAS_WIN_USER` | Usuario de Windows para los avisos (solo WSL) |
+| `--demo` | Arranca con una copia temporal de `ejemplo/` |
 | primer argumento | Puerto (por defecto 8765) |
 
 > **Avisos de escritorio:** los recordatorios como notificación de Windows solo funcionan en WSL. En otros sistemas se desactivan solos y el resto de la app funciona igual.

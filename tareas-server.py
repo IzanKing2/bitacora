@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Servidor local de la lista de tareas: sirve la página, lee/escribe tareas-pendientes.md,
 guarda los ajustes y envía avisos a Windows. Solo escucha en 127.0.0.1.
-Uso: python3 tareas-server.py [puerto]"""
+Uso: python3 tareas-server.py [puerto] [--demo] [--no-abrir]"""
 import json, os, re, sys, tempfile, threading, time
+for _f in (sys.stdout, sys.stderr):  # la consola de Windows (cp1252) no sabe imprimir tildes ni flechas
+    try: _f.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
+if sys.version_info < (3, 9):
+    sys.exit('Bitácora necesita Python 3.9 o superior (tienes %d.%d). Descárgalo en https://www.python.org/downloads/' % sys.version_info[:2])
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -12,6 +17,12 @@ import tareas_core as core
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 PUERTO = int(ARGS[0]) if ARGS else 8765
 BASE = os.path.dirname(os.path.abspath(__file__))
+if '--demo' in sys.argv:
+    # Modo demo: trabaja sobre una copia temporal de ejemplo/, así no se toca nada tuyo ni del repositorio
+    import shutil
+    _demo = os.path.join(tempfile.mkdtemp(prefix='bitacora-demo-'), 'datos')
+    shutil.copytree(os.path.join(BASE, 'ejemplo'), _demo)
+    os.environ['TAREAS_DIR'] = _demo
 # Carpeta de tus datos (TAREAS_DIR para cambiarla); se crea sola con ficheros vacíos
 DATOS = os.environ.get('TAREAS_DIR', os.path.join(BASE, 'datos'))
 TAREAS = os.environ.get('TAREAS_FILE', os.path.join(DATOS, 'tareas-pendientes.md'))
@@ -274,7 +285,7 @@ if __name__ == '__main__':
     try:
         srv = ThreadingHTTPServer(('127.0.0.1', PUERTO), H)
     except OSError:
-        print(f'El puerto {PUERTO} ya está en uso: el servidor ya estará en marcha.'); sys.exit(0)
+        print(f'El puerto {PUERTO} ya está en uso (quizá Bitácora ya está abierta: prueba http://localhost:{PUERTO}). Para usar otro puerto: python3 tareas-server.py 8800'); sys.exit(0)
     preparar_datos()
     threading.Thread(target=bucle_avisos, daemon=True).start()
     print(f'Bitácora en http://localhost:{PUERTO}  (datos en {os.path.abspath(DATOS)})', flush=True)
