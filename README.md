@@ -33,7 +33,8 @@ Tareas, diario y notas de reuniones en una sola página, sin cuentas, sin nube y
 | **Hoy** | Lo que toca hoy de un vistazo |
 | **Tareas** | Subtareas, repetición y temporizador de foco |
 | **Tablero** | Kanban para mover el trabajo entre columnas |
-| **Calendario** | Tus tareas por fecha |
+| **Calendario** | Tus tareas por fecha, con los festivos y las vacaciones a todo color |
+| **Vacaciones** | Planifica el año: saldo de días, solapes y puentes |
 | **Planificar semana** | Reparte la carga de los próximos días |
 | **Diario** | Una entrada por día |
 | **Notas** | Notas de reuniones |
@@ -71,14 +72,14 @@ El navegador se abre solo en <http://localhost:8765>. Cierra la terminal para pa
 
 > 💡 **`--demo`** carga una copia temporal de `ejemplo/`: puedes tocar lo que quieras sin dejar rastro. Las fechas de la muestra son de diciembre de 2026, así que más adelante verás tareas vencidas.
 
-Sin `--demo`, la primera vez se crea la carpeta `datos/` con tres ficheros vacíos (`tareas-pendientes.md`, `diario.md`, `notas.md`). Para hacer copia de seguridad, copia esa carpeta.
+Sin `--demo`, la primera vez se crea la carpeta `datos/` con tres ficheros vacíos (`tareas-pendientes.md`, `diario.md`, `notas.md`); `vacaciones.json` se crea al guardar tus primeras vacaciones. Para hacer copia de seguridad, copia esa carpeta.
 
 ## ⚙️ Configuración
 
 | Variable / opción | Qué hace |
 |---|---|
 | `TAREAS_DIR` | Carpeta de datos (por defecto `datos/`) |
-| `TAREAS_FILE`, `TAREAS_DIARIO`, `TAREAS_NOTAS` | Ruta concreta de cada fichero |
+| `TAREAS_FILE`, `TAREAS_DIARIO`, `TAREAS_NOTAS`, `TAREAS_VACACIONES` | Ruta concreta de cada fichero |
 | `TAREAS_NO_ABRIR=1` o `--no-abrir` | No abrir el navegador al arrancar |
 | `TAREAS_SIN_AVISOS=1` | No enviar avisos de escritorio |
 | `TAREAS_WIN_USER` | Usuario de Windows para los avisos (solo WSL) |
@@ -99,7 +100,7 @@ ejemplo/                              Datos de muestra
 tareas-arranque.sh                    Arranque con reintentos para WSL
 ```
 
-API local: `/api/tareas`, `/api/diario`, `/api/notas`.
+API local: `/api/tareas`, `/api/diario`, `/api/notas`, `/api/vacaciones`.
 
 ## 📄 Licencia
 

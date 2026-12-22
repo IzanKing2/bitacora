@@ -16,9 +16,9 @@ VISTAS.calendario = {
     const semanas = Math.ceil((O.diffDias(inicio, ultimo) + 1) / 7), h = hoy(), conDiario = new Set(DI.entradas.map(e => e.fecha));
     const celdas = [];
     for (let i = 0; i < semanas * 7; i++) {
-      const f = O.sumarDias(inicio, i), fuera = f.slice(0, 7) !== mes, finde = i % 7 >= 5, ev = eventosCal(f);
-      celdas.push('<div class="cal-celda' + (fuera ? ' fuera' : '') + (finde ? ' finde' : '') + (f === h ? ' hoy' : '') + '" role="button" tabindex="0" data-acc="cal-dia" data-f="' + f + '" aria-label="' + +f.slice(8, 10) + ' de ' + MESES[+f.slice(5, 7) - 1] + (ev.length ? ', ' + ev.length + ' elementos' : '') + '">' +
-        '<div class="cal-num"><span>' + +f.slice(8, 10) + '</span>' + (conDiario.has(f) ? '<span class="pt" title="Hay entradas en el diario"></span>' : '') + '</div>' +
+      const f = O.sumarDias(inicio, i), fuera = f.slice(0, 7) !== mes, finde = i % 7 >= 5, ev = eventosCal(f), marcas = typeof marcasDia === 'function' ? marcasDia(f) : [];
+      celdas.push('<div class="cal-celda' + (fuera ? ' fuera' : '') + (finde ? ' finde' : '') + (f === h ? ' hoy' : '') + marcas.map(m => ' cal-' + m[0]).join('') + '" role="button" tabindex="0" data-acc="cal-dia" data-f="' + f + '" aria-label="' + +f.slice(8, 10) + ' de ' + MESES[+f.slice(5, 7) - 1] + (ev.length ? ', ' + ev.length + ' elementos' : '') + '">' +
+        '<div class="cal-num"><span>' + +f.slice(8, 10) + '</span>' + (conDiario.has(f) ? '<span class="pt" title="Hay entradas en el diario"></span>' : '') + '</div>' + marcas.map(m => '<span class="cal-marca ' + m[0] + '">' + esc(m[1]) + '</span>').join('') +
         ev.slice(0, 3).map(([k, t, tx]) => '<button type="button" class="cal-ev ' + k + '" data-acc="abrir" data-id="' + t.id + '" title="' + esc(sinMd(t.desc)) + '">' + tx + '</button>').join('') + (ev.length > 3 ? '<span class="cal-mas">+' + (ev.length - 3) + ' más</span>' : '') + '</div>');
     }
     return '<div class="vista">' + cab(cap1(MESES[m - 1]) + ' ' + y, { acciones: '<button type="button" class="btn icono" data-acc="cal-nav" data-n="-1" aria-label="Mes anterior">' + svg('M15 6l-6 6 6 6', 16) + '</button><button type="button" class="btn" data-acc="cal-hoy">Hoy</button><button type="button" class="btn icono" data-acc="cal-nav" data-n="1" aria-label="Mes siguiente">' + svg('M9 6l6 6-6 6', 16) + '</button>' }) +

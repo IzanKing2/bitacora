@@ -18,6 +18,12 @@ Léelo antes de escribir en `la carpeta del proyecto/tareas-pendientes.md` o `la
 - `## Eliminadas` es la papelera de la página: ignórala al resumir salvo que el usuario la pida, y no la borres.
 - Al resumir: abiertas por proyecto con estado y nota clave, y las hechas recientes.
 
+## Vacaciones
+
+- Viven en `vacaciones.json`, en la carpeta de datos; no son tareas.
+- Campos: `diasAnuales` (por año), `periodos` (`id`, `inicio`, `fin`, `estado` borrador|pendiente|validada|rechazada, `nota`) y `festivos` (`fecha`, `nombre`).
+- Los festivos se añaden a mano en ese fichero; sin ellos el cálculo solo descuenta fines de semana.
+
 ## Diario
 
 - Sirve para preparar el guion de las reuniones: qué cosas interesantes comentar.

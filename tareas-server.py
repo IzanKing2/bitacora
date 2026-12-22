@@ -29,6 +29,7 @@ TAREAS = os.environ.get('TAREAS_FILE', os.path.join(DATOS, 'tareas-pendientes.md
 UI = os.environ.get('TAREAS_UI', os.path.join(BASE, 'tareas-ui.html'))
 DIARIO = os.environ.get('TAREAS_DIARIO', os.path.join(DATOS, 'diario.md'))
 NOTAS = os.environ.get('TAREAS_NOTAS', os.path.join(DATOS, 'notas.md'))
+VACACIONES = os.environ.get('TAREAS_VACACIONES', os.path.join(DATOS, 'vacaciones.json'))
 CONFIG = os.environ.get('TAREAS_CONFIG', os.path.join(DATOS, 'tareas-config.json'))
 ESTADO = os.environ.get('TAREAS_ESTADO', os.path.join(DATOS, 'tareas-estado.json'))
 # Los avisos de escritorio solo existen en WSL (Windows); en otros sistemas se desactivan solos
@@ -50,7 +51,7 @@ ESTATICOS = {
     '/app.css': ('tareas-ui.css', 'text/css; charset=utf-8'),
     **{f'/{n}.js': (f'{n}.js', 'application/javascript; charset=utf-8')
        for n in ('app-core', 'vista-hoy', 'vista-tareas', 'vista-kanban', 'vista-calendario', 'vista-semana',
-                 'vista-diario', 'vista-notas', 'vista-stats', 'paleta')},
+                 'vista-diario', 'vista-vacaciones', 'vista-notas', 'vista-stats', 'paleta')},
     '/favicon.ico': ('tareas-icono/icono.ico', 'image/x-icon'),
     '/icon-192.png': ('tareas-icono/icon-192.png', 'image/png'),
     '/icon-512.png': ('tareas-icono/icon-512.png', 'image/png'),
@@ -66,7 +67,7 @@ IMG_TIPOS = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'gif
 IMG_MAX = 10 * 1024 * 1024
 VERSIONES_PAGINA = []      # versiones de tareas que escribió la página (no son cambios «externos»)
 BLOQUEO = threading.Lock()
-RECURSOS = {'/api/tareas': TAREAS, '/api/diario': DIARIO, '/api/notas': NOTAS}   # ficheros que lee y escribe la página
+RECURSOS = {'/api/tareas': TAREAS, '/api/diario': DIARIO, '/api/notas': NOTAS, '/api/vacaciones': VACACIONES}   # ficheros que lee y escribe la página
 
 
 def version(ruta=None):

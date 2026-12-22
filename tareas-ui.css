@@ -402,3 +402,45 @@ textarea.det-titulo:hover { border-color:var(--line); } textarea.det-titulo:focu
 form.qa input, form.qa select { min-height:36px; }
 textarea.det-titulo:focus { outline:none; box-shadow:none; }
 main, .vista { min-width:0; } @media (max-width:900px) { body { overflow-x:hidden; } }
+
+/* ---------- vacaciones ---------- */
+:root { --va-fest:#FFE4E6; --va-fest-ink:#9F1239; --va-val:#BBF7D0; --va-val-ink:#14532D; --va-pen:#FDE68A; --va-pen-ink:#78350F; }
+html[data-tema=oscuro] { --va-fest:#4C1D2B; --va-fest-ink:#FDA4AF; --va-val:#14532D; --va-val-ink:#BBF7D0; --va-pen:#5C420A; --va-pen-ink:#FDE68A; }
+.va-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+.va-kpi { border:1px solid var(--line); border-radius:12px; padding:10px 14px; display:flex; flex-direction:column; }
+.va-kpi b { font-size:24px; font-weight:700; } .va-kpi span { font-size:12px; color:var(--muted); }
+.va-kpi input { width:100%; border:0; background:transparent; padding:0; font-size:24px; font-weight:700; min-height:36px; }
+.va-kpi.ok b { color:var(--verde); } .va-kpi.pend b { color:var(--ambar); } .va-kpi.mal b { color:var(--rojo); }
+.va-anual { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+.va-mes { border:1px solid var(--line); border-radius:12px; padding:10px; } .va-mes h3 { font-size:13px; margin:0 0 6px; }
+.va-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; } .va-grid b { font-size:10.5px; color:var(--faint); }
+.va-d { border:0; border-radius:6px; background:transparent; padding:0; height:28px; font-size:12px; }
+.va-d:hover { background:var(--hover); } .va-d.finde { color:var(--faint); }
+.va-d.v-validada, .va-l.v-validada { background:var(--va-val); color:var(--va-val-ink); }
+.va-d.v-pendiente, .va-l.v-pendiente { background:var(--va-pen); color:var(--va-pen-ink); }
+.va-d.v-borrador, .va-l.v-borrador { background:var(--soft); color:var(--soft-ink); }
+.va-l.v-rechazada { background:var(--hover); }
+.va-d.festivo, .va-l.festivo { background:var(--va-fest); color:var(--va-fest-ink); font-weight:700; }
+.va-d.sel { box-shadow:inset 0 0 0 2px var(--accent); } .va-d.hoy { text-decoration:underline; font-weight:700; }
+.leyenda i.va-l, .va-fila > i { width:10px; height:10px; border-radius:3px; flex:none; }
+.va-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; align-items:start; }
+.va-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .va-form .campo input, .va-form .campo select { width:100%; }
+.va-previa, .va-form .det-acc { grid-column:1 / -1; }
+.va-mal { color:var(--rojo); font-size:13px; }
+.va-fila { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line2); }
+.va-fila div { flex:1 1 180px; display:flex; flex-direction:column; } .va-fila span { font-size:12px; color:var(--muted); }
+.va-fila select { width:auto; } .va-fila.rechazada b { text-decoration:line-through; color:var(--faint); }
+.cal-marca { font-size:11.5px; font-weight:600; border-radius:5px; padding:1px 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cal-marca.festivo { background:var(--va-fest); color:var(--va-fest-ink); }
+.cal-marca.vac-validada { background:var(--va-val); color:var(--va-val-ink); }
+.cal-marca.vac-pendiente { background:var(--va-pen); color:var(--va-pen-ink); }
+.cal-marca.vac-borrador { background:var(--soft); color:var(--soft-ink); }
+
+/* Calendario del mes: el día entero en rojo (festivo) o amarillo (vacaciones) */
+:root { --dia-fest:#FCA5A5; --dia-fest-ink:#450A0A; --dia-vac:#FDE047; --dia-vac-ink:#422006; }
+html[data-tema=oscuro] { --dia-fest:#991B1B; --dia-fest-ink:#FFFFFF; --dia-vac:#EAB308; --dia-vac-ink:#1C1300; }
+.cal-grid .cal-celda.cal-festivo, .cal-grid .cal-celda.cal-festivo:hover { background:var(--dia-fest); color:var(--dia-fest-ink); }
+.cal-grid .cal-celda[class*=cal-vac-], .cal-grid .cal-celda[class*=cal-vac-]:hover { background:var(--dia-vac); color:var(--dia-vac-ink); }
+.cal-grid .cal-celda.cal-festivo .cal-num, .cal-grid .cal-celda[class*=cal-vac-] .cal-num { color:inherit; }
+.cal-grid .cal-celda .cal-marca { background:transparent; color:inherit; padding:0; white-space:normal; }
+.cal-grid .cal-celda.fuera.cal-festivo, .cal-grid .cal-celda.fuera[class*=cal-vac-] { opacity:.55; }
